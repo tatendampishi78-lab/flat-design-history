@@ -58,8 +58,12 @@ html {
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     line-height: 1.6;
-    color: #2d3748;
-    background-color: #f8fafc;
+    color: #0f172a;
+    background:
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.22), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(45, 212, 191, 0.18), transparent 55%),
+        #f4f6fb;
+    min-height: 100vh;
 }
 
 /* Color Variables - Fitness Theme */
@@ -180,10 +184,38 @@ body {
 
 /* Parallax Background Styles */
 .parallax-bg {
-    background-attachment: fixed;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.45), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.4), transparent 55%),
+        linear-gradient(135deg, #4f46e5, #ec4899);
+}
+
+.parallax-bg::before,
+.parallax-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 999px;
+    filter: blur(40px);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.parallax-bg::before {
+    width: 380px;
+    height: 380px;
+    background: rgba(59, 130, 246, 0.52);
+    top: -140px;
+    right: 12%;
+}
+
+.parallax-bg::after {
+    width: 320px;
+    height: 320px;
+    background: rgba(236, 72, 153, 0.5);
+    bottom: -140px;
+    left: 10%;
 }
 
 .parallax-section {
@@ -197,7 +229,10 @@ body {
     position: relative;
     padding: 8rem 0 6rem;
     overflow: hidden;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 75%, #f5576c 100%);
+    background:
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.45), transparent 50%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.4), transparent 55%),
+        linear-gradient(135deg, #4f46e5, #ec4899);
     background-attachment: fixed;
     color: white;
 }
@@ -1209,5 +1244,168 @@ body {
     .parallax-bg,
     .parallax-section {
         background-attachment: scroll;
+    }
+}
+
+/* Dark sections with subtle texture */
+.section-dark {
+    position: relative;
+    background:
+        radial-gradient(circle at top right, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at bottom left, rgba(244, 114, 182, 0.14), transparent 55%),
+        #0f172a;
+    color: #e5e7eb;
+    padding: 80px 0;
+}
+
+.section-dark .section-copy p,
+.section-dark .section-copy li {
+    color: #cbd5f5;
+}
+
+.section-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        120deg,
+        rgba(148, 163, 184, 0.08) 1px,
+        transparent 1px
+    );
+    background-size: 40px 40px;
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+/* Layout styling for the new section */
+.section-grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr);
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+.section-copy h2 {
+    font-size: 2.3rem;
+    margin-bottom: 1rem;
+    color: #e5e7eb;
+}
+
+.section-copy p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+}
+
+.bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.8rem;
+}
+
+.bullet-list li {
+    position: relative;
+    padding-left: 1.6rem;
+    font-size: 0.98rem;
+}
+
+.bullet-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0.1rem;
+    font-size: 0.9rem;
+    color: #f472b6;
+}
+
+/* Timeline cards */
+.section-panel h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+    color: #e5e7eb;
+}
+
+.timeline-cards {
+    display: grid;
+    gap: 1.1rem;
+}
+
+.timeline-card {
+    background: rgba(15, 23, 42, 0.9);
+    border-radius: 1rem;
+    padding: 1.1rem 1.35rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.7);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(148, 163, 184, 0.5);
+}
+
+.timeline-card h4 {
+    font-size: 1.02rem;
+    margin-bottom: 0.5rem;
+    color: #e5e7eb;
+    font-weight: 600;
+}
+
+.timeline-card p {
+    font-size: 0.92rem;
+    color: #cbd5f5;
+    margin-bottom: 0.6rem;
+    line-height: 1.5;
+}
+
+.timeline-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.18);
+    color: #bfdbfe;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    font-weight: 500;
+}
+
+/* Additional class for full-width timeline card */
+.full-width {
+    grid-column: 1 / -1;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .section-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .section-dark {
+        text-align: left;
+        padding: 60px 0;
+    }
+
+    .section-copy h2 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .section-copy h2 {
+        font-size: 1.75rem;
+    }
+
+    .bullet-list li {
+        font-size: 0.95rem;
+    }
+
+    .timeline-card {
+        padding: 1rem;
     }
 }

@@ -100,5 +100,6 @@
     "stylelint",
     "markdownlint",
     "autorun"
-  ]
+  ],
+  "liveServer.settings.port": 5501
 }
